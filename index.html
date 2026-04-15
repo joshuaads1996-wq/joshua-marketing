@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua — Marketing & Creative</title>
+<style>
+html { background: #020205 !important; scroll-behavior: smooth; }
+
+:root {
+–bg: #020205;
+–surface: #111118;
+–border: rgba(255,255,255,0.08);
+–white: #ffffff;
+–muted: #999999;
+–accent: #7B6EF6;
+–accent2: #00F5C4;
+–gold: #D4AF6A;
+–glow: rgba(123,110,246,0.15);
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+background: #020205 !important;
+color: #ffffff !important;
+font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, Helvetica, Arial, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* Animated background */
+.bg-grid {
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(123,110,246,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(123,110,246,0.03) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+z-index: -1;
+}
+
+.bg-orb {
+position: fixed;
+border-radius: 50%;
+filter: blur(80px);
+pointer-events: none;
+z-index: -1;
+}
+
+.orb1 {
+width: 600px;
+height: 600px;
+background: radial-gradient(circle, rgba(123,110,246,0.12) 0%, transparent 70%);
+top: -200px;
+right: -200px;
+animation: orbFloat 8s ease-in-out infinite;
+}
+
+.orb2 {
+width: 400px;
+height: 400px;
+background: radial-gradient(circle, rgba(0,245,196,0.08) 0%, transparent 70%);
+bottom: 20%;
+left: -100px;
+animation: orbFloat 10s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+0%, 100% { transform: translateY(0px) scale(1); }
+50% { transform: translateY(-40px) scale(1.05); }
+}
+
+/* Nav */
+nav {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+padding: 0 48px;
+height: 72px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+background: rgba(2,2,5,0.85);
+border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-logo {
+font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, Helvetica, Arial, sans-serif;
+font-size: 16px;
+font-weight: 700;
+letter-spacing: 6px;
+text-transform: uppercase;
+background: linear-gradient(135deg, var(–white) 0%, var(–accent) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+display: flex;
+gap: 40px;
+list-style: none;
+}
+
+.nav-links a {
+font-size: 11px;
+letter-spacing: 2px;
+color: #aaaaaa;
+text-decoration: none;
+text-transform: uppercase;
+transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(–accent2); }
+
+.nav-cta {
+background: var(–accent);
+color: var(–white) !important;
+padding: 10px 24px !important;
+font-weight: 500 !important;
+transition: all 0.3s !important;
+letter-spacing: 1px !important;
+}
+
+.nav-cta:hover {
+background: var(–accent2) !important;
+color: var(–bg) !important;
+}
+
+/* Hero */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+padding: 120px 48px 80px;
+position: relative;
+z-index: 1;
+}
+
+.hero-content { max-width: 800px; }
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(123,110,246,0.1);
+border: 1px solid rgba(123,110,246,0.3);
+padding: 8px 20px;
+font-size: 11px;
+letter-spacing: 3px;
+color: var(–accent);
+text-transform: uppercase;
+margin-bottom: 40px;
+opacity: 1;
+
+}
+
+.badge-dot {
+width: 6px;
+height: 6px;
+background: var(–accent2);
+border-radius: 50%;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero-title {
+font-size: clamp(52px, 9vw, 110px);
+font-weight: 700;
+line-height: 0.92;
+letter-spacing: -3px;
+margin-bottom: 32px;
+opacity: 1;
+
+}
+
+.hero-title .line2 {
+display: block;
+font-family: Georgia, ‘Times New Roman’, serif;
+font-weight: 300;
+font-style: italic;
+background: linear-gradient(135deg, var(–accent) 0%, var(–accent2) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+letter-spacing: -2px;
+}
+
+.hero-title .line3 {
+display: block;
+color: rgba(255,255,255,0.35);
+letter-spacing: -3px;
+}
+
+.hero-sub {
+font-size: 16px;
+color: #aaaaaa;
+line-height: 1.8;
+max-width: 480px;
+margin-bottom: 48px;
+opacity: 1;
+
+}
+
+.hero-actions {
+display: flex;
+gap: 16px;
+align-items: center;
+opacity: 1;
+
+}
+
+.btn-primary {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+background: linear-gradient(135deg, var(–accent), var(–accent2));
+color: var(–bg);
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 1px;
+padding: 18px 36px;
+text-decoration: none;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+
+.btn-primary::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, var(–accent2), var(–accent));
+opacity: 1;
+transition: opacity 0.3s;
+}
+
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+font-size: 12px;
+letter-spacing: 2px;
+color: var(–muted);
+text-decoration: none;
+text-transform: uppercase;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: color 0.3s;
+}
+
+.btn-secondary:hover { color: var(–white); }
+
+/* Stats bar */
+.stats-bar {
+position: relative;
+z-index: 1;
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+background: rgba(10,10,18,0.5);
+backdrop-filter: blur(20px);
+}
+
+.stat-item {
+padding: 32px 48px;
+border-right: 1px solid var(–border);
+transition: background 0.3s;
+}
+
+.stat-item:hover { background: rgba(123,110,246,0.05); }
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+font-size: 42px;
+font-weight: 700;
+letter-spacing: -2px;
+background: linear-gradient(135deg, var(–white), var(–accent));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.stat-label {
+font-size: 10px;
+letter-spacing: 3px;
+color: #aaaaaa;
+text-transform: uppercase;
+}
+
+/* Work sections */
+.work-section {
+position: relative;
+z-index: 1;
+padding: 100px 48px;
+border-bottom: 1px solid var(–border);
+}
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+margin-bottom: 48px;
+}
+
+.section-label {
+font-size: 10px;
+letter-spacing: 4px;
+color: #00F5C4;
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+
+.section-title {
+font-size: clamp(32px, 5vw, 52px);
+font-weight: 700;
+letter-spacing: -2px;
+line-height: 1;
+}
+
+.section-num {
+font-size: 100px;
+font-weight: 700;
+color: rgba(255,255,255,0.03);
+letter-spacing: -5px;
+line-height: 1;
+}
+
+/* Format cards */
+.format-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 1px;
+background: var(–border);
+}
+
+.format-card {
+background: var(–surface);
+padding: 48px 40px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+text-decoration: none;
+transition: background 0.3s;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.format-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(123,110,246,0.05), transparent);
+opacity: 1;
+transition: opacity 0.3s;
+}
+
+.format-card:hover { background: #0f0f1a; }
+.format-card:hover::before { opacity: 1; }
+
+.format-left {}
+
+.format-num {
+font-size: 10px;
+letter-spacing: 4px;
+color: var(–accent2);
+text-transform: uppercase;
+margin-bottom: 12px;
+font-weight: 600;
+}
+
+.format-name {
+font-size: clamp(28px, 4vw, 42px);
+font-weight: 700;
+letter-spacing: -1px;
+color: var(–white);
+line-height: 1;
+}
+
+.format-desc {
+font-size: 13px;
+color: #555;
+margin-top: 10px;
+line-height: 1.6;
+}
+
+.format-arrow {
+width: 52px;
+height: 52px;
+border: 1px solid rgba(123,110,246,0.3);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(–accent);
+font-size: 18px;
+transition: all 0.3s;
+flex-shrink: 0;
+}
+
+.format-card:hover .format-arrow {
+background: var(–accent);
+border-color: var(–accent);
+color: var(–white);
+transform: translateX(4px);
+}
+
+.card-bg {
+width: 100%;
+height: 100%;
+background: linear-gradient(135deg, #0d0d1a 0%, #12121f 50%, #080810 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+transition: transform 0.6s ease;
+gap: 16px;
+min-height: 240px;
+}
+
+.video-card:hover .card-bg { transform: scale(1.03); }
+
+.play-btn {
+width: 56px;
+height: 56px;
+border: 1px solid rgba(123,110,246,0.4);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s;
+background: rgba(123,110,246,0.1);
+}
+
+.video-card:hover .play-btn {
+background: var(–accent);
+border-color: var(–accent);
+transform: scale(1.1);
+}
+
+.play-btn::after {
+content: ‘▶’;
+font-size: 16px;
+color: var(–accent);
+margin-left: 4px;
+transition: color 0.3s;
+}
+
+.video-card:hover .play-btn::after { color: var(–white); }
+
+.card-label {
+font-size: 10px;
+letter-spacing: 3px;
+color: #333;
+text-transform: uppercase;
+}
+
+.card-info {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+padding: 24px;
+background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+transform: translateY(100%);
+transition: transform 0.4s ease;
+}
+
+.video-card:hover .card-info { transform: translateY(0); }
+
+.card-cat {
+font-size: 9px;
+letter-spacing: 3px;
+color: var(–accent2);
+text-transform: uppercase;
+margin-bottom: 4px;
+}
+
+.card-name {
+font-size: 16px;
+font-weight: 500;
+color: var(–white);
+}
+
+.card-cta {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 10px;
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–accent);
+text-decoration: none;
+text-transform: uppercase;
+}
+
+/* About */
+.about-section {
+position: relative;
+z-index: 1;
+padding: 100px 48px;
+border-bottom: 1px solid var(–border);
+}
+
+.about-inner {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 100px;
+align-items: center;
+}
+
+.about-left {}
+
+.about-headline {
+font-size: clamp(36px, 5vw, 56px);
+font-weight: 700;
+letter-spacing: -2px;
+line-height: 1.1;
+margin-bottom: 32px;
+}
+
+.about-headline em {
+font-family: Georgia, ‘Times New Roman’, serif;
+font-style: italic;
+font-weight: 300;
+background: linear-gradient(135deg, var(–accent), var(–accent2));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.about-body {
+font-size: 15px;
+color: #aaaaaa;
+line-height: 2;
+margin-bottom: 40px;
+}
+
+.about-body strong { color: var(–white); font-weight: 500; }
+
+.tags {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.tag {
+padding: 8px 18px;
+border: 1px solid var(–border);
+font-size: 11px;
+letter-spacing: 1px;
+color: var(–muted);
+text-transform: uppercase;
+transition: all 0.3s;
+background: rgba(123,110,246,0.03);
+}
+
+.tag:hover {
+border-color: var(–accent);
+color: var(–accent);
+background: rgba(123,110,246,0.08);
+}
+
+.about-right {
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 48px;
+position: relative;
+overflow: hidden;
+}
+
+.about-right::before {
+content: ‘’;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–accent), transparent);
+}
+
+.process-item {
+display: flex;
+gap: 24px;
+padding: 24px 0;
+border-bottom: 1px solid var(–border);
+}
+
+.process-item:last-child { border-bottom: none; }
+
+.process-num {
+font-size: 11px;
+letter-spacing: 2px;
+color: var(–accent);
+font-weight: 700;
+min-width: 32px;
+margin-top: 2px;
+}
+
+.process-title {
+font-size: 15px;
+font-weight: 500;
+margin-bottom: 4px;
+}
+
+.process-desc {
+font-size: 13px;
+color: #aaaaaa;
+line-height: 1.6;
+}
+
+/* CTA */
+.cta-section {
+position: relative;
+z-index: 1;
+padding: 140px 48px;
+text-align: center;
+overflow: hidden;
+}
+
+.cta-section::before {
+content: ‘’;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 800px;
+height: 800px;
+background: radial-gradient(circle, rgba(123,110,246,0.08) 0%, transparent 60%);
+pointer-events: none;
+}
+
+.cta-label {
+font-size: 10px;
+letter-spacing: 5px;
+color: var(–accent2);
+text-transform: uppercase;
+margin-bottom: 24px;
+}
+
+.cta-title {
+font-size: clamp(52px, 10vw, 120px);
+font-weight: 700;
+letter-spacing: -4px;
+line-height: 0.9;
+margin-bottom: 48px;
+}
+
+.cta-title em {
+font-family: Georgia, ‘Times New Roman’, serif;
+font-style: italic;
+font-weight: 300;
+background: linear-gradient(135deg, var(–accent), var(–accent2));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+/* Footer */
+footer {
+position: relative;
+z-index: 1;
+padding: 32px 48px;
+border-top: 1px solid rgba(255,255,255,0.06);
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: rgba(10,10,18,0.95);
+}
+
+.footer-logo {
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 6px;
+text-transform: uppercase;
+background: linear-gradient(135deg, var(–white), var(–accent));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.footer-copy { font-size: 11px; color: #333; }
+
+/* Animations */
+@keyframes fadeUp {
+from { opacity: 1; transform: translateY(0); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 1;
+transform: translateY(0);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+nav { padding: 0 20px; }
+.nav-links { display: none; }
+.hero { padding: 100px 24px 60px; }
+.stats-bar { grid-template-columns: repeat(2, 1fr); }
+.stat-item { padding: 24px; }
+.work-section { padding: 60px 24px; }
+.format-grid { grid-template-columns: 1fr; }
+.format-card { padding: 32px 24px; }
+.format-name { font-size: 36px; }
+div[style*=“grid-template-columns: repeat(3, 1fr)”] { display: flex !important; flex-direction: column !important; }
+.about-section { padding: 60px 24px; }
+.about-inner { grid-template-columns: 1fr; gap: 40px; }
+.cta-section { padding: 80px 24px; }
+footer { padding: 24px; flex-direction: column; gap: 8px; }
+.hero-actions { flex-direction: column; align-items: flex-start; }
+.section-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<nav>
+  <div class="nav-logo">Joshua</div>
+  <ul class="nav-links">
+    <li><a href="#work" data-en="Work" data-es="Trabajo" data-fr="Travail">Work</a></li>
+    <li><a href="#about" data-en="About" data-es="Nosotros" data-fr="À propos">About</a></li>
+    <li><a href="https://wa.me/16892664700" class="nav-cta" data-en="Let's Talk" data-es="Hablemos" data-fr="Parlons">Let's Talk</a></li>
+  </ul>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button onclick="setLang('en')" id="btn-en" style="background:rgba(123,110,246,0.2); border:1px solid rgba(123,110,246,0.5); color:#fff; font-size:11px; letter-spacing:1px; padding:6px 12px; cursor:pointer; transition:all 0.2s; font-family:inherit;">EN</button>
+    <button onclick="setLang('es')" id="btn-es" style="background:transparent; border:1px solid #333; color:#666; font-size:11px; letter-spacing:1px; padding:6px 12px; cursor:pointer; transition:all 0.2s; font-family:inherit;">ES</button>
+    <button onclick="setLang('fr')" id="btn-fr" style="background:transparent; border:1px solid #333; color:#666; font-size:11px; letter-spacing:1px; padding:6px 12px; cursor:pointer; transition:all 0.2s; font-family:inherit;">FR</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span data-en="Limited spots · 2 clients selected per month" data-es="Espacios limitados · 2 clientes seleccionados por mes" data-fr="Places limitées · 2 clients sélectionnés par mois">Limited spots · 2 clients selected per month</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-en="Content" data-es="Contenido" data-fr="Contenu">Content</span>
+      <span class="line2" data-en="that converts." data-es="que convierte." data-fr="qui convertit.">that converts.</span>
+      <span class="line3" data-en="Not just posts." data-es="No solo publicaciones." data-fr="Pas seulement des posts.">Not just posts.</span>
+    </h1>
+    <p class="hero-sub" data-en="Social media strategy, production and brand storytelling for businesses that want real results — not just followers." data-es="Estrategia, producción y narrativa de marca en redes sociales para negocios que quieren resultados reales — no solo seguidores." data-fr="Stratégie, production et storytelling de marque pour les entreprises qui veulent de vrais résultats — pas seulement des abonnés.">Social media strategy, production and brand storytelling for businesses that want real results — not just followers.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/16892664700" class="btn-primary">
+        <span data-en="Start a conversation" data-es="Iniciemos una conversación" data-fr="Commençons une conversation">Start a conversation</span>
+        <span>→</span>
+      </a>
+      <a href="#work" class="btn-secondary" data-en="See the work ↓" data-es="Ver el trabajo ↓" data-fr="Voir le travail ↓">See the work ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-num">29+</div>
+    <div class="stat-label" data-en="Active Brands" data-es="Marcas Activas" data-fr="Marques Actives">Active Brands</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label" data-en="Referral Growth" data-es="Crecimiento por Referidos" data-fr="Croissance par Références">Referral Growth</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">NY</div>
+    <div class="stat-label" data-en="Based & Operating" data-es="Basados y Operando" data-fr="Basés & En Opération">Based & Operating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">NDA</div>
+    <div class="stat-label" data-en="Most Clients Confidential" data-es="La Mayoría de Clientes Confidenciales" data-fr="La Plupart des Clients Confidentiels">Most Clients Confidential</div>
+  </div>
+</div>
+
+<!-- HOOK SECTION -->
+
+<div class="work-section reveal" style="border-bottom: 1px solid var(--border); text-align: center; padding: 100px 48px;">
+  <div style="max-width: 780px; margin: 0 auto;">
+    <div data-en="The reality" data-es="La realidad" data-fr="La réalité" style="font-size: 11px; letter-spacing: 4px; color: var(--accent2); text-transform: uppercase; margin-bottom: 32px; font-weight: 600;">The reality</div>
+    <h2 style="font-size: clamp(28px, 5vw, 52px); font-weight: 700; letter-spacing: -2px; line-height: 1.15; margin-bottom: 40px; color: var(--white);">
+      <span data-en="Every time you post online,<br>people make a decision —" data-es="Cada vez que publicas en línea,<br>las personas toman una decisión —" data-fr="Chaque fois que vous publiez en ligne,<br>les gens prennent une décision —">Every time you post online,<br>people make a decision —</span><br>
+      <span data-en="remember you, or forget you completely." data-es="recordarte, o olvidarte por completo." data-fr="se souvenir de vous, ou vous oublier complètement." style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 300; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">remember you, or forget you completely.</span>
+    </h2>
+    <p data-en="The success or failure of your brand is determined by how memorable you are. Marketing research shows that people need to see your brand an average of <strong style='color: var(--white);'>7 times</strong> before they trust you enough to buy — and that only works if each appearance actually leaves a mark." data-es="El éxito o fracaso de tu marca está determinado por lo memorable que eres. Las investigaciones de marketing muestran que las personas necesitan ver tu marca un promedio de <strong style='color: var(--white);'>7 veces</strong> antes de confiar lo suficiente para comprar — y eso solo funciona si cada aparición deja una huella." data-fr="Le succès ou l'échec de votre marque est déterminé par votre mémorabilité. Les recherches en marketing montrent que les gens ont besoin de voir votre marque en moyenne <strong style='color: var(--white);'>7 fois</strong> avant de faire confiance — et cela ne fonctionne que si chaque apparition laisse une marque." style="font-size: 16px; color: #666; line-height: 1.9; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;">
+      The success or failure of your brand is determined by how memorable you are. Marketing research shows that people need to see your brand an average of <strong style="color: var(--white);">7 times</strong> before they trust you enough to buy — and that only works if each appearance actually leaves a mark.
+    </p>
+    <div style="display: inline-block; border: 1px solid rgba(123,110,246,0.3); padding: 24px 40px; background: rgba(123,110,246,0.05);">
+      <p style="font-size: 18px; font-weight: 500; color: var(--white); letter-spacing: -0.5px; line-height: 1.6;">
+        <span data-en="If you show up online like everyone else —" data-es="Si apareces en línea como todos los demás —" data-fr="Si vous apparaissez en ligne comme tout le monde —">If you show up online like everyone else —</span><br>
+        <span data-en="no one will remember you in a world full of competition." data-es="nadie te recordará en un mundo lleno de competencia." data-fr="personne ne se souviendra de vous dans un monde plein de concurrence." style="color: var(--accent2);">no one will remember you in a world full of competition.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FORMATS -->
+
+<div class="work-section reveal" id="work">
+  <div class="section-header">
+    <div>
+      <div class="section-label" data-en="Our Work" data-es="Nuestro Trabajo" data-fr="Notre Travail">Our Work</div>
+      <div class="section-title" data-en="Content Formats" data-es="Formatos de Contenido" data-fr="Formats de Contenu">Content Formats</div>
+    </div>
+    <div class="section-num">↓</div>
+  </div>
+
+  <div class="format-grid">
+    <a class="format-card" href="https://drive.google.com/drive/folders/1SbMmNXDhBOdlPHZkt_KRqyXmx-FxBg2s" target="_blank">
+      <div class="format-left">
+        <div class="format-num">Format 01</div>
+        <div class="format-name">Vlog</div>
+        <div class="format-desc" data-en="Behind the scenes, day-in-the-life<br>and real moments that build trust." data-es="Detrás de cámaras, día a día<br>y momentos reales que generan confianza." data-fr="Dans les coulisses, le quotidien<br>et les vrais moments qui créent la confiance.">Behind the scenes, day-in-the-life<br>and real moments that build trust.</div>
+      </div>
+      <div class="format-arrow">→</div>
+    </a>
+
+```
+<a class="format-card" href="https://drive.google.com/drive/folders/1CGo_5C7_nAl4vKOY93dUsKlRfLMySVXs" target="_blank">
+  <div class="format-left">
+    <div class="format-num">Format 02</div>
+    <div class="format-name" data-en="Educational" data-es="Educacional" data-fr="Éducatif">Educational</div>
+    <div class="format-desc" data-en="Value-driven content that positions<br>your brand as the authority." data-es="Contenido de valor que posiciona<br>tu marca como la autoridad." data-fr="Contenu à valeur ajoutée qui positionne<br>votre marque comme l'autorité.">Value-driven content that positions<br>your brand as the authority.</div>
+  </div>
+  <div class="format-arrow">→</div>
+</a>
+
+<a class="format-card" href="https://drive.google.com/drive/folders/12z6NKqYGUTRPEU_6e93MMi7lBid4cfnu" target="_blank">
+  <div class="format-left">
+    <div class="format-num">Format 03</div>
+    <div class="format-name" data-en="Engagement" data-es="Engagement" data-fr="Engagement">Engagement</div>
+    <div class="format-desc" data-en="Content designed to spark reactions,<br>comments and shares." data-es="Contenido diseñado para generar reacciones,<br>comentarios y compartidos." data-fr="Contenu conçu pour susciter des réactions,<br>commentaires et partages.">Content designed to spark reactions,<br>comments and shares.</div>
+  </div>
+  <div class="format-arrow">→</div>
+</a>
+
+<a class="format-card" href="https://drive.google.com/drive/folders/1WbO83X-9euyl8MMNpZ4yRuz-TmVg2Q7Z" target="_blank">
+  <div class="format-left">
+    <div class="format-num">Format 04</div>
+    <div class="format-name" data-en="Branding" data-es="Branding" data-fr="Branding">Branding</div>
+    <div class="format-desc" data-en="Identity-first content that makes<br>your brand impossible to forget." data-es="Contenido que pone la identidad primero<br>y hace tu marca imposible de olvidar." data-fr="Contenu axé sur l'identité qui rend<br>votre marque impossible à oublier.">Identity-first content that makes<br>your brand impossible to forget.</div>
+  </div>
+  <div class="format-arrow">→</div>
+</a>
+```
+
+  </div>
+
+  <div style="margin-top: 20px; padding: 16px 24px; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02); display: flex; align-items: flex-start; gap: 12px;">
+    <span style="color: var(--accent2); font-size: 14px; flex-shrink:0; margin-top:1px;">ℹ️</span>
+    <p style="font-size: 12px; color: #555; line-height: 1.7;" data-en="Each format opens a Google Drive folder with video examples. For the best quality, open the videos directly in the <strong style='color:#777'>Google Drive app</strong> — this ensures full resolution playback. If opened in a browser, preview quality may be limited." data-es="Cada formato abre una carpeta de Google Drive con ejemplos de videos. Para la mejor calidad, ábrelos directamente en la <strong style='color:#777'>app de Google Drive</strong> — esto garantiza reproducción en resolución completa. Si se abre en un navegador, la calidad de vista previa puede ser limitada." data-fr="Chaque format ouvre un dossier Google Drive avec des exemples de vidéos. Pour la meilleure qualité, ouvrez-les directement dans <strong style='color:#777'>l'application Google Drive</strong> — cela garantit une lecture en pleine résolution. Si ouvert dans un navigateur, la qualité peut être limitée.">Each format opens a Google Drive folder with video examples. For the best quality, open the videos directly in the <strong style="color:#777">Google Drive app</strong> — this ensures full resolution playback. If opened in a browser, preview quality may be limited.</p>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="about-section reveal" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="section-label" data-en="Who We Are" data-es="Quiénes Somos" data-fr="Qui Nous Sommes">Who We Are</div>
+      <h2 class="about-headline" data-en="Not an agency.<br>A <em>partner.</em>" data-es="No somos una agencia.<br>Somos tu <em>equipo.</em>" data-fr="Pas une agence.<br>Un <em>partenaire.</em>">Not an agency.<br>A <em>partner.</em></h2>
+      <p class="about-body">
+        <span data-en="Behind every result is a full team — editors, strategists, filmmakers, social media managers, scheduling specialists and creative assistants — all working together on your brand." data-es="Detrás de cada resultado hay un equipo completo — editores, estrategas, filmmakers, community managers, especialistas en programación y asistentes creativos — todos trabajando juntos en tu marca." data-fr="Derrière chaque résultat se trouve une équipe complète — éditeurs, stratèges, réalisateurs, gestionnaires de réseaux sociaux, spécialistes en programmation et assistants créatifs.">Behind every result is a full team — editors, strategists, filmmakers, social media managers, scheduling specialists and creative assistants — all working together on your brand.</span><br><br>
+        <span data-en="And unlike agencies that rely entirely on AI to generate scripts and strategies, we do it the human way. Real conversations, real observation, real storytelling — because audiences today can feel the difference between authentic content and something generated by a machine." data-es="Y a diferencia de agencias que dependen completamente de la inteligencia artificial para generar guiones y estrategias, nosotros lo hacemos de forma humana. Conversaciones reales, observación real, narrativa real — porque la audiencia de hoy siente la diferencia entre contenido auténtico y algo generado por una máquina." data-fr="Et contrairement aux agences qui dépendent entièrement de l'IA, nous le faisons à la manière humaine. Vraies conversations, vraie observation, vraie narration — parce que le public d'aujourd'hui sent la différence.">And unlike agencies that rely entirely on AI to generate scripts and strategies, we do it the human way. Real conversations, real observation, real storytelling — because audiences today can feel the difference.</span><br><br>
+        <span data-en="Every single client we've worked with came through referral — because the results speak before we do." data-es="Cada cliente con el que hemos trabajado llegó por recomendación — porque los resultados hablan antes que nosotros." data-fr="Chaque client avec lequel nous avons travaillé est venu par recommandation — parce que les résultats parlent avant nous.">Every single client we've worked with came through referral — because the results speak before we do.</span>
+      </p>
+      <div class="tags">
+        <div class="tag" data-en="Restaurants" data-es="Restaurantes" data-fr="Restaurants">Restaurants</div>
+        <div class="tag" data-en="Luxury Brands" data-es="Marcas de Lujo" data-fr="Marques de Luxe">Luxury Brands</div>
+        <div class="tag" data-en="Catering & Events" data-es="Catering y Eventos" data-fr="Traiteur & Événements">Catering & Events</div>
+        <div class="tag" data-en="Spa & Beauty" data-es="Spa y Belleza" data-fr="Spa & Beauté">Spa & Beauty</div>
+        <div class="tag" data-en="Music & Artists" data-es="Música y Artistas" data-fr="Musique & Artistes">Music & Artists</div>
+        <div class="tag" data-en="Real Estate" data-es="Bienes Raíces" data-fr="Immobilier">Real Estate</div>
+        <div class="tag" data-en="Legal & Finance" data-es="Legal y Finanzas" data-fr="Juridique & Finance">Legal & Finance</div>
+        <div class="tag" data-en="Fitness" data-es="Fitness" data-fr="Fitness">Fitness</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="process-item">
+        <div class="process-num">01</div>
+        <div>
+          <div class="process-title" data-en="Strategy First" data-es="Estrategia Primero" data-fr="Stratégie d'Abord">Strategy First</div>
+          <div class="process-desc" data-en="We understand your business, your audience and what actually moves them before we film a single second." data-es="Entendemos tu negocio, tu audiencia y lo que realmente los mueve antes de grabar un solo segundo." data-fr="Nous comprenons votre entreprise, votre audience et ce qui les motive vraiment avant de filmer une seule seconde.">We understand your business, your audience and what actually moves them before we film a single second.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">02</div>
+        <div>
+          <div class="process-title" data-en="Production" data-es="Producción" data-fr="Production">Production</div>
+          <div class="process-desc" data-en="On-location filming, scripting and direction. Content that looks and feels premium — not generic." data-es="Grabación en locación, guiones y dirección. Contenido que se ve y se siente premium — no genérico." data-fr="Tournage sur place, scénarisation et direction. Contenu qui paraît et ressent premium — pas générique.">On-location filming, scripting and direction. Content that looks and feels premium — not generic.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">03</div>
+        <div>
+          <div class="process-title" data-en="Full Management" data-es="Gestión Completa" data-fr="Gestion Complète">Full Management</div>
+          <div class="process-desc" data-en="Editing, scheduling, posting and community engagement. You focus on your business. We handle the rest." data-es="Edición, programación, publicación y engagement. Tú te enfocas en tu negocio. Nosotros manejamos el resto." data-fr="Montage, programmation, publication et engagement. Vous vous concentrez sur votre entreprise. Nous gérons le reste.">Editing, scheduling, posting and community engagement. You focus on your business. We handle the rest.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">04</div>
+        <div>
+          <div class="process-title" data-en="Real Results" data-es="Resultados Reales" data-fr="Vrais Résultats">Real Results</div>
+          <div class="process-desc" data-en="Content that builds communities, drives foot traffic and makes your brand the one people remember." data-es="Contenido que construye comunidades, genera tráfico y hace que tu marca sea la que la gente recuerda." data-fr="Contenu qui crée des communautés, génère du trafic et fait de votre marque celle dont les gens se souviennent.">Content that builds communities, drives foot traffic and makes your brand the one people remember.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY / VALUE SECTION -->
+
+<div class="work-section reveal" style="border-bottom: 1px solid var(--border);">
+  <div class="section-header">
+    <div>
+      <div class="section-label" data-en="How we think" data-es="Cómo pensamos" data-fr="Comment nous pensons">How we think</div>
+      <div class="section-title" data-en="The difference." data-es="La diferencia." data-fr="La différence.">The difference.</div>
+    </div>
+    <div class="section-num">✦</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border);">
+    <div style="background: var(--surface); padding: 40px 36px;">
+      <div style="font-size: 28px; margin-bottom: 20px;">👁️</div>
+      <div data-en="Attention wins." data-es="La atención gana." data-fr="L'attention gagne." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">Attention wins.</div>
+      <p data-en="In a world of infinite content, the brand that captures attention first wins the sale. We don't just create content — we engineer moments people stop scrolling for." data-es="En un mundo de contenido infinito, la marca que captura la atención primero gana la venta. No solo creamos contenido — diseñamos momentos por los que la gente deja de hacer scroll." data-fr="Dans un monde de contenu infini, la marque qui capte l'attention en premier gagne la vente. Nous ne faisons pas que créer du contenu — nous concevons des moments pour lesquels les gens s'arrêtent de scroller." style="font-size: 14px; color: #666; line-height: 1.8;">In a world of infinite content, the brand that captures attention first wins the sale. We don't just create content — we engineer moments people stop scrolling for.</p>
+    </div>
+    <div style="background: var(--surface); padding: 40px 36px; border-left: 1px solid var(--border); border-right: 1px solid var(--border);">
+      <div style="font-size: 28px; margin-bottom: 20px;">🎯</div>
+      <div data-en="Script-guided, not script-limited." data-es="Guiados por guión, no limitados por él." data-fr="Guidé par le script, pas limité par lui." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">Script-guided, not script-limited.</div>
+      <p data-en="Every video starts with a clear strategy and script. But great content breathes — we know when to follow the plan and when to capture the real, unscripted moments that connect." data-es="Cada video comienza con una estrategia y guión claros. Pero el buen contenido respira — sabemos cuándo seguir el plan y cuándo capturar los momentos reales sin guión que conectan." data-fr="Chaque vidéo commence par une stratégie et un script clairs. Mais le bon contenu respire — nous savons quand suivre le plan et quand capturer les vrais moments non scénarisés." style="font-size: 14px; color: #666; line-height: 1.8;">Every video starts with a clear strategy and script. But great content breathes — we know when to follow the plan and when to capture the real, unscripted moments that connect.</p>
+    </div>
+    <div style="background: var(--surface); padding: 40px 36px;">
+      <div style="font-size: 28px; margin-bottom: 20px;">📷</div>
+      <div data-en="Camera or phone. Always intentional." data-es="Cámara o celular. Siempre intencional." data-fr="Caméra ou téléphone. Toujours intentionnel." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">Camera or phone. Always intentional.</div>
+      <p data-en="We use professional cameras when the content demands polish and authority. We use phones when the content demands closeness and trust. The tool follows the story — never the other way around." data-es="Usamos cámaras profesionales cuando el contenido exige pulimento y autoridad. Usamos celulares cuando el contenido exige cercanía y confianza. La herramienta sigue la historia — nunca al revés." data-fr="Nous utilisons des caméras professionnelles quand le contenu exige du polish et de l'autorité. Nous utilisons des téléphones quand le contenu exige de la proximité et de la confiance." style="font-size: 14px; color: #666; line-height: 1.8;">We use professional cameras when the content demands polish and authority. We use phones when the content demands closeness and trust. The tool follows the story — never the other way around.</p>
+    </div>
+    <div style="background: var(--surface); padding: 40px 36px; border-top: 1px solid var(--border);">
+      <div style="font-size: 28px; margin-bottom: 20px;">🔁</div>
+      <div data-en="Consistency beats virality." data-es="La consistencia vence a la viralidad." data-fr="La constance bat la viralité." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">Consistency beats virality.</div>
+      <p data-en="One viral video won't build your brand. Consistent, strategic content will. We're not here for the spike — we're here for the growth that compounds month after month." data-es="Un video viral no construirá tu marca. El contenido consistente y estratégico sí. No estamos aquí para el pico — estamos aquí para el crecimiento que se acumula mes tras mes." data-fr="Une vidéo virale ne construira pas votre marque. Un contenu cohérent et stratégique, oui. Nous ne sommes pas là pour le pic — nous sommes là pour la croissance qui se compose mois après mois." style="font-size: 14px; color: #666; line-height: 1.8;">One viral video won't build your brand. Consistent, strategic content will. We're not here for the spike — we're here for the growth that compounds month after month.</p>
+    </div>
+    <div style="background: var(--surface); padding: 40px 36px; border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border);">
+      <div style="font-size: 28px; margin-bottom: 20px;">🤝</div>
+      <div data-en="Every client came by referral." data-es="Cada cliente llegó por recomendación." data-fr="Chaque client est venu par recommandation." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">Every client came by referral.</div>
+      <p data-en="We have never run an ad for ourselves. Every single client in our roster found us through someone who worked with us and couldn't stop talking about the results. That's the standard we hold ourselves to." data-es="Nunca hemos puesto un anuncio para nosotros mismos. Cada cliente en nuestra lista nos encontró a través de alguien que trabajó con nosotros y no podía dejar de hablar de los resultados." data-fr="Nous n'avons jamais diffusé une publicité pour nous-mêmes. Chaque client de notre liste nous a trouvés grâce à quelqu'un qui a travaillé avec nous et ne pouvait pas s'arrêter de parler des résultats." style="font-size: 14px; color: #666; line-height: 1.8;">We have never run an ad for ourselves. Every single client in our roster found us through someone who worked with us and couldn't stop talking about the results.</p>
+    </div>
+    <div style="background: var(--surface); padding: 40px 36px; border-top: 1px solid var(--border);">
+      <div style="font-size: 28px; margin-bottom: 20px;">⚡</div>
+      <div data-en="We only take 2 new clients/month." data-es="Solo aceptamos 2 nuevos clientes/mes." data-fr="Nous n'acceptons que 2 nouveaux clients/mois." style="font-size: 13px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; margin-bottom: 14px;">We only take 2 new clients/month.</div>
+      <p data-en="Not because we can't handle more — because every client deserves our full attention. We are selective about who we work with, and that selectivity is why the results are what they are." data-es="No porque no podamos manejar más — sino porque cada cliente merece nuestra atención completa. Somos selectivos con quién trabajamos, y esa selectividad es la razón por la que los resultados son lo que son." data-fr="Pas parce que nous ne pouvons pas en gérer plus — mais parce que chaque client mérite toute notre attention. Nous sommes sélectifs quant à nos collaborations, et cette sélectivité explique nos résultats." style="font-size: 14px; color: #666; line-height: 1.8;">Not because we can't handle more — because every client deserves our full attention. We are selective about who we work with, and that selectivity is why the results are what they are.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+
+<div class="cta-section reveal">
+  <div class="cta-label" data-en="Ready to grow?" data-es="¿Listo para crecer?" data-fr="Prêt à grandir ?">Ready to grow?</div>
+  <h2 class="cta-title">
+    <span data-en="Let's build<br>something <em>iconic.</em>" data-es="Construyamos<br>algo <em>icónico.</em>" data-fr="Construisons<br>quelque chose <em>d'iconique.</em>">Let's build<br>something <em>iconic.</em></span>
+  </h2>
+  <a href="https://wa.me/16892664700" class="btn-primary" style="display:inline-flex;">
+    <span data-en="Message me on WhatsApp" data-es="Escríbeme por WhatsApp" data-fr="Écrivez-moi sur WhatsApp">Message me on WhatsApp</span>
+    <span>→</span>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-logo">Joshua · New York</div>
+  <div style="display:flex; gap:24px; align-items:center;">
+    <a href="mailto:joshuaads1996@gmail.com" style="font-size:11px; color:#444; text-decoration:none; letter-spacing:1px; transition:color 0.3s;" onmouseover="this.style.color='#7B6EF6'" onmouseout="this.style.color='#444'">joshuaads1996@gmail.com</a>
+    <a href="https://wa.me/16892664700" style="font-size:11px; color:#444; text-decoration:none; letter-spacing:1px; transition:color 0.3s;" onmouseover="this.style.color='#00F5C4'" onmouseout="this.style.color='#444'">(689) 266-4700</a>
+  </div>
+  <div class="footer-copy" data-en="© 2026 · All rights reserved" data-es="© 2026 · Todos los derechos reservados" data-fr="© 2026 · Tous droits réservés">© 2026 · All rights reserved</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Language switcher
+function setLang(lang) {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) el.innerHTML = text;
+  });
+
+  // Update button styles
+  ['en','es','fr'].forEach(l => {
+    const btn = document.getElementById('btn-' + l);
+    if (l === lang) {
+      btn.style.background = 'rgba(123,110,246,0.2)';
+      btn.style.borderColor = 'rgba(123,110,246,0.5)';
+      btn.style.color = '#fff';
+    } else {
+      btn.style.background = 'transparent';
+      btn.style.borderColor = '#333';
+      btn.style.color = '#666';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
